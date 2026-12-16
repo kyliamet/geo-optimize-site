@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
 ### Added
 
 - Opt-in post-deployment propagation checks that distinguish a corrected origin from stale downstream engine answers.
@@ -30,5 +32,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Validation guidance covering project checks, rendered pages, JSON-LD, sitemaps, routes, assets, and final-diff review.
 - Codex interface metadata, usage examples, contribution guidance, and security policy.
 
-[Unreleased]: https://github.com/kyliamet/geo-optimize-site/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/kyliamet/geo-optimize-site/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/kyliamet/geo-optimize-site/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/kyliamet/geo-optimize-site/releases/tag/v1.0.0

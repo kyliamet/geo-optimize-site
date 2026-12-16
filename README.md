@@ -13,6 +13,7 @@ Use the skill for requests such as:
 - "Review our `llms.txt`, sitemap, structured data, and crawler rules."
 - "Implement the highest-value GEO fixes and validate the site afterward."
 - "Check whether the corrected price has propagated to the answer engines we tested."
+- "Review our Google and Bing AI visibility exports alongside the results of our control queries."
 
 It is intentionally not triggered for ordinary SEO-only work or generic marketing copy.
 
@@ -20,7 +21,7 @@ It is intentionally not triggered for ordinary SEO-only work or generic marketin
 
 ### Ask Codex to install it
 
-After this repository is published, give Codex the repository URL:
+Give Codex the repository URL:
 
 ```text
 Use $skill-installer to install the skill from
@@ -69,15 +70,19 @@ The skill audits before editing and preserves unrelated changes. It requires sep
 
 ## Post-deployment propagation checks
 
-A passing site audit proves only that the origin and its crawl signals are correct. It does not prove that an external search or answer engine has refreshed its index, cache, or generated response.
+A site audit checks the origin and available crawl signals. A separate engine observation shows what the engine actually returned for a specific query.
 
 When explicitly requested, the skill can capture comparable engine observations—control query, timestamp, quoted fact, and cited URLs. It reports source readiness as `source-not-fixed`, `source-unverified`, `site-fixed`, or `crawl-signals-updated`; downstream engine observations are classified separately as `current-observation`, `engine-stale`, `propagated`, or `unable-to-verify`.
 
 `Propagated` is reserved for a measured stale-to-correct transition. A correct answer without that transition is a `current-observation`; a current answer containing the disproven fact remains `engine-stale` even when no baseline was captured.
 
-If source-first verification finds the superseded fact on an intended canonical page or crawl source, the check stops at `source-not-fixed`. If origin or canonical-content verification is inconclusive, it stops at `source-unverified`. An unavailable or stale crawl signal maps to `site-fixed` once the origin is verified as corrected. Downstream propagation is not classified until the source and crawl signals are verified as corrected.
+If an intended source still exposes the superseded fact or origin verification is inconclusive, the workflow reports the source issue and stops the propagation check. If the origin is verified as corrected and a discovery signal is stale or unavailable, the workflow reports `site-fixed` and continues any already authorized control queries. It reserves `propagated` for a comparable stale-to-correct transition after the origin and intended crawl signals are verified.
 
 Live engine queries, authenticated webmaster actions, reindex requests, and recurring monitoring require explicit authorization. The skill does not claim it can force a refresh or guarantee propagation timing.
+
+## Platform visibility reports
+
+When requested, the skill can interpret Google Search Console generative AI and Bing Webmaster Tools AI Performance data from supplied exports or approved read-only access. It reports metrics with their platform and date range alongside any individual control-query results. See the [combined pricing example](examples/propagation-check.md) and [platform guidance](references/platform-visibility.md).
 
 ## Design principles
 

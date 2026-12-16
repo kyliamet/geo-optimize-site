@@ -12,6 +12,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Evidence-based propagation states for comparable control queries and citations, reserving propagation for measured stale-to-correct transitions.
 - Mutually exclusive source-readiness states for conclusive source failures, inconclusive origin verification, and stale or unverified crawl signals.
 - A deleted pricing-page example covering source verification, engine observations, authorization boundaries, and monitoring limits.
+- Optional AI visibility reporting from Google Search Console and Bing Webmaster Tools, with a combined pricing example.
+
+### Changed
+
+- Check effective crawler access at the CDN or WAF and account for Google's Search generative AI control when available.
+- Continue authorized engine observations when the origin is verified and a crawl signal remains unverified. Keep the stricter evidence requirements for a propagation claim.
+- Keep `llms.txt` optional for identified consumers or explicit requests.
 
 ## [1.0.0] - 2026-08-20
 

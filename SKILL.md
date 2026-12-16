@@ -1,6 +1,6 @@
 ---
 name: geo-optimize-site
-description: Audit and implement Generative Engine Optimization (GEO) for websites so accurate public content is easier for AI search and answer engines to discover, understand, quote, and cite. Use when a user asks for GEO, AI-search visibility, answer-engine optimization, stale AI citations, post-deployment propagation checks, llms.txt, or crawler access; do not trigger for ordinary SEO-only or marketing-copy tasks.
+description: Audit and implement Generative Engine Optimization (GEO) for websites so accurate public content is easier for AI search and answer engines to discover, understand, quote, and cite. Use when a user asks for GEO, AI-search visibility or reporting, answer-engine optimization, stale AI citations, post-deployment propagation checks, llms.txt, or crawler access; do not trigger for ordinary SEO-only or marketing-copy tasks.
 ---
 
 # GEO Optimize Site
@@ -14,6 +14,7 @@ Improve AI-answer visibility without inventing facts, degrading the visitor expe
 - Map the site's real entities, offers, expertise, claims, prices, dates, source links, and public contact/profile information. Treat the repository and supplied sources as authoritative; flag contradictions instead of resolving them by guesswork.
 - Identify missing or weak H1s, answer-first summaries, question-oriented sections, crawlable text, canonicals, structured data, sitemaps, crawler rules, image descriptions, and internal linking.
 - Look for client-only content, experiment placeholders, hidden fallback text, or metadata that crawlers could extract incorrectly.
+- For a live crawler-access audit or AI visibility measurement request, read [platform visibility](references/platform-visibility.md). Use available evidence from the deployed site and any relevant reports the user provides.
 
 ## Implement proportionately
 
@@ -24,7 +25,7 @@ Improve AI-answer visibility without inventing facts, degrading the visitor expe
 - Add page-specific titles, descriptions, canonical URLs, index directives, and social metadata when missing or weak.
 - Add only Schema.org types and properties supported by visible, verified content. Keep JSON-LD consistent with the page. Do not create aggregate ratings or review markup from unsupported evidence.
 - Keep important content available in initial HTML or server-rendered output. Remove crawler-visible placeholder tokens without breaking runtime population.
-- Add or repair a sitemap containing canonical public pages. Add `llms.txt` only as a supplemental, prompt-friendly site map when the deployment can serve it from the site root.
+- Add or repair a sitemap containing canonical public pages. Treat `llms.txt` as optional and add it only for an identified consumer or explicit user request. Google Search does not use it as a special discovery or ranking signal.
 - Make crawler policy deliberate. For current bot names or behaviors, verify official provider documentation at implementation time. Distinguish search/indexing and user-request retrieval crawlers from model-training crawlers; preserve the owner's stated preference and do not imply that training access is required for citations.
 - Add meaningful alt text and useful internal links, avoiding redundant or speculative descriptions.
 
